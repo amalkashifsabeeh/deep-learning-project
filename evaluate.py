@@ -17,14 +17,14 @@ from inpaint.baselines import mean_fill, mean_image_fill, telea_fill
 from inpaint.data import load_fashion_mnist, train_val_split
 from inpaint.masks import KINDS, batch_masks
 from inpaint.metrics import all_metrics
-from inpaint.models import InpaintAE
+from inpaint.models import ARCHS
 from inpaint.plots import plot_cross_matrix, plot_degradation, plot_recon_grid
 
 
 def load_model(run_dir):
     # the checkpoint stores the bottleneck size, so I can rebuild the same network before loading the weights
     ck = torch.load(Path(run_dir) / "model.pt", map_location="cpu")
-    m = InpaintAE(ck["latent"])
+    m = ARCHS[ck.get("arch", "ae")](ck["latent"])  # old checkpoints have no arch key, so I treat them as plain autoencoders
     m.load_state_dict(ck["state_dict"])
     m.eval()
     return ck["kind"], m

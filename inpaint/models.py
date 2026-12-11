@@ -51,3 +51,43 @@ def inpaint_loss(out: torch.Tensor, target: torch.Tensor, mask: torch.Tensor, w_
     hole = (sq * mask).sum() / mask.sum().clamp(min=1.0)
     vis = (sq * (1 - mask)).sum() / (1 - mask).sum().clamp(min=1.0)
     return hole + w_visible * vis, hole.detach()
+
+
+class InpaintUNet(nn.Module):
+    """The same network as InpaintAE, but with skip connections from the encoder to the decoder.
+
+    The skips let the decoder copy fine detail from the visible pixels, so the bottleneck does not have to carry
+    everything. I use it to see how much the 64-number bottleneck holds the results back. It is used the same way as InpaintAE.
+    """
+
+    def __init__(self, latent_dim: int = 64):
+        super().__init__()
+        self.latent_dim = latent_dim
+        self.e1 = nn.Sequential(nn.Conv2d(2, 16, 3, stride=2, padding=1), nn.ReLU())    # 14x14
+        self.e2 = nn.Sequential(nn.Conv2d(16, 32, 3, stride=2, padding=1), nn.ReLU())   # 7x7
+        self.e3 = nn.Sequential(nn.Conv2d(32, 64, 3, stride=2, padding=1), nn.ReLU())   # 4x4
+        self.to_z = nn.Linear(64 * 4 * 4, latent_dim)
+        self.from_z = nn.Sequential(nn.Linear(latent_dim, 64 * 4 * 4), nn.ReLU())
+        self.d1 = nn.Sequential(nn.ConvTranspose2d(64 + 64, 32, 3, stride=2, padding=1, output_padding=0), nn.ReLU())   # 7x7
+        self.d2 = nn.Sequential(nn.ConvTranspose2d(32 + 32, 16, 3, stride=2, padding=1, output_padding=1), nn.ReLU())   # 14x14
+        self.d3 = nn.Sequential(nn.ConvTranspose2d(16 + 16, 1, 3, stride=2, padding=1, output_padding=1), nn.Sigmoid())  # 28x28
+
+    def forward(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        corrupted = x * (1.0 - mask)  # I zero the hole, like in InpaintAE
+        a1 = self.e1(torch.cat([corrupted, mask], dim=1))
+        a2 = self.e2(a1)
+        a3 = self.e3(a2)
+        h = self.from_z(self.to_z(a3.flatten(1))).view(-1, 64, 4, 4)
+        # I give each decoder layer the encoder output of the same size, next to what comes up from the bottleneck
+        h = self.d1(torch.cat([h, a3], dim=1))
+        h = self.d2(torch.cat([h, a2], dim=1))
+        return self.d3(torch.cat([h, a1], dim=1))
+
+    @torch.no_grad()
+    def inpaint(self, x: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        out = self.forward(x, mask)
+        return mask * out + (1.0 - mask) * x
+
+
+# so train.py and evaluate.py can pick the network by name
+ARCHS = {"ae": InpaintAE, "unet": InpaintUNet}

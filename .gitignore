@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+runs_ablation_quick/
+.pytest_cache/

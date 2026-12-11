@@ -1,0 +1,289 @@
+set,kind,frac,method,seed,psnr_hole
+fmnist_unseen,rect,0.1,Telea,-1,15.167299769886027
+fmnist_unseen,rect,0.1,Mean image,-1,10.4938624682459
+fmnist_unseen,rect,0.1,Visible mean,-1,10.057319941403236
+fmnist_unseen,rect,0.1,Autoencoder,0,19.747907647951994
+fmnist_unseen,rect,0.1,Autoencoder,1,19.552110710794658
+fmnist_unseen,rect,0.1,Autoencoder,2,19.730098428930965
+fmnist_unseen,rect,0.25,Telea,-1,12.622708424829675
+fmnist_unseen,rect,0.25,Mean image,-1,10.263507326604296
+fmnist_unseen,rect,0.25,Visible mean,-1,9.2659875493525
+fmnist_unseen,rect,0.25,Autoencoder,0,17.263079177631422
+fmnist_unseen,rect,0.25,Autoencoder,1,17.014689114253514
+fmnist_unseen,rect,0.25,Autoencoder,2,17.142491079638845
+fmnist_unseen,rect,0.5,Telea,-1,10.87571675157032
+fmnist_unseen,rect,0.5,Mean image,-1,10.230891113694378
+fmnist_unseen,rect,0.5,Visible mean,-1,8.70411887973288
+fmnist_unseen,rect,0.5,Autoencoder,0,16.191988468798616
+fmnist_unseen,rect,0.5,Autoencoder,1,16.039613182589026
+fmnist_unseen,rect,0.5,Autoencoder,2,16.148357763800345
+fmnist_unseen,rect,0.7,Telea,-1,10.14624978272049
+fmnist_unseen,rect,0.7,Mean image,-1,10.396885273897622
+fmnist_unseen,rect,0.7,Visible mean,-1,8.486351074945782
+fmnist_unseen,rect,0.7,Autoencoder,0,15.063173511216272
+fmnist_unseen,rect,0.7,Autoencoder,1,15.009786876447208
+fmnist_unseen,rect,0.7,Autoencoder,2,15.041569280816166
+fmnist_unseen,random,0.1,Telea,-1,17.07803097606904
+fmnist_unseen,random,0.1,Mean image,-1,10.966900614257398
+fmnist_unseen,random,0.1,Visible mean,-1,10.222944028208525
+fmnist_unseen,random,0.1,Autoencoder,0,20.979034757443422
+fmnist_unseen,random,0.1,Autoencoder,1,21.041801930523977
+fmnist_unseen,random,0.1,Autoencoder,2,20.75221301212586
+fmnist_unseen,random,0.25,Telea,-1,16.3104061914975
+fmnist_unseen,random,0.25,Mean image,-1,10.93817664172354
+fmnist_unseen,random,0.25,Visible mean,-1,10.195614162631564
+fmnist_unseen,random,0.25,Autoencoder,0,20.637079844196535
+fmnist_unseen,random,0.25,Autoencoder,1,20.661641058768794
+fmnist_unseen,random,0.25,Autoencoder,2,20.3754457319113
+fmnist_unseen,random,0.5,Telea,-1,15.686396192718876
+fmnist_unseen,random,0.5,Mean image,-1,10.938377686646863
+fmnist_unseen,random,0.5,Visible mean,-1,10.182635679019132
+fmnist_unseen,random,0.5,Autoencoder,0,20.108273298554696
+fmnist_unseen,random,0.5,Autoencoder,1,20.12860462079047
+fmnist_unseen,random,0.5,Autoencoder,2,19.87302709288588
+fmnist_unseen,random,0.7,Telea,-1,15.124976054866163
+fmnist_unseen,random,0.7,Mean image,-1,10.935409475341581
+fmnist_unseen,random,0.7,Visible mean,-1,10.170582419850794
+fmnist_unseen,random,0.7,Autoencoder,0,19.11192203511804
+fmnist_unseen,random,0.7,Autoencoder,1,19.20877124990058
+fmnist_unseen,random,0.7,Autoencoder,2,18.95706413128315
+fmnist_unseen,blocks,0.1,Telea,-1,16.14288981193856
+fmnist_unseen,blocks,0.1,Mean image,-1,10.798444503257315
+fmnist_unseen,blocks,0.1,Visible mean,-1,10.526491454129491
+fmnist_unseen,blocks,0.1,Autoencoder,0,20.898453223860912
+fmnist_unseen,blocks,0.1,Autoencoder,1,20.881613356922315
+fmnist_unseen,blocks,0.1,Autoencoder,2,21.013922037192163
+fmnist_unseen,blocks,0.25,Telea,-1,14.094837657855907
+fmnist_unseen,blocks,0.25,Mean image,-1,10.404251386151236
+fmnist_unseen,blocks,0.25,Visible mean,-1,10.29328829519725
+fmnist_unseen,blocks,0.25,Autoencoder,0,18.998103476889053
+fmnist_unseen,blocks,0.25,Autoencoder,1,19.0429114193756
+fmnist_unseen,blocks,0.25,Autoencoder,2,18.989751855209146
+fmnist_unseen,blocks,0.5,Telea,-1,12.986806358312366
+fmnist_unseen,blocks,0.5,Mean image,-1,10.440687553859723
+fmnist_unseen,blocks,0.5,Visible mean,-1,9.987147370072904
+fmnist_unseen,blocks,0.5,Autoencoder,0,18.054004512828282
+fmnist_unseen,blocks,0.5,Autoencoder,1,18.020029587034482
+fmnist_unseen,blocks,0.5,Autoencoder,2,17.95287428986169
+fmnist_unseen,blocks,0.7,Telea,-1,12.379724447905458
+fmnist_unseen,blocks,0.7,Mean image,-1,10.631140184138058
+fmnist_unseen,blocks,0.7,Visible mean,-1,9.79858823240288
+fmnist_unseen,blocks,0.7,Autoencoder,0,17.138177641464207
+fmnist_unseen,blocks,0.7,Autoencoder,1,17.101618381051733
+fmnist_unseen,blocks,0.7,Autoencoder,2,16.996203112639094
+mnist_digits,rect,0.1,Telea,-1,12.634665414212108
+mnist_digits,rect,0.1,Mean image,-1,8.533501490233045
+mnist_digits,rect,0.1,Visible mean,-1,10.225113378366816
+mnist_digits,rect,0.1,Autoencoder,0,10.121666506058935
+mnist_digits,rect,0.1,Autoencoder,1,11.09045883317997
+mnist_digits,rect,0.1,Autoencoder,2,10.249653094957296
+mnist_digits,rect,0.25,Telea,-1,9.435385959495866
+mnist_digits,rect,0.25,Mean image,-1,8.085352676265298
+mnist_digits,rect,0.25,Visible mean,-1,8.431286617022355
+mnist_digits,rect,0.25,Autoencoder,0,8.359084676779924
+mnist_digits,rect,0.25,Autoencoder,1,9.076600300865062
+mnist_digits,rect,0.25,Autoencoder,2,8.402112501304204
+mnist_digits,rect,0.5,Telea,-1,9.094213734605772
+mnist_digits,rect,0.5,Mean image,-1,8.426141313196778
+mnist_digits,rect,0.5,Visible mean,-1,8.573037914963162
+mnist_digits,rect,0.5,Autoencoder,0,8.559626009181606
+mnist_digits,rect,0.5,Autoencoder,1,9.03488046471513
+mnist_digits,rect,0.5,Autoencoder,2,8.61296780692173
+mnist_digits,rect,0.7,Telea,-1,9.330166167742089
+mnist_digits,rect,0.7,Mean image,-1,8.90563571228978
+mnist_digits,rect,0.7,Visible mean,-1,9.080010864687294
+mnist_digits,rect,0.7,Autoencoder,0,8.827760954743379
+mnist_digits,rect,0.7,Autoencoder,1,9.072701873208729
+mnist_digits,rect,0.7,Autoencoder,2,9.03961743825974
+mnist_digits,random,0.1,Telea,-1,17.2125915209786
+mnist_digits,random,0.1,Mean image,-1,9.915839570744792
+mnist_digits,random,0.1,Visible mean,-1,10.995060076037491
+mnist_digits,random,0.1,Autoencoder,0,15.633007489110057
+mnist_digits,random,0.1,Autoencoder,1,15.719176058079062
+mnist_digits,random,0.1,Autoencoder,2,15.372433765894193
+mnist_digits,random,0.25,Telea,-1,15.91822014689408
+mnist_digits,random,0.25,Mean image,-1,9.901539413299815
+mnist_digits,random,0.25,Visible mean,-1,10.88160837919289
+mnist_digits,random,0.25,Autoencoder,0,15.328135215913681
+mnist_digits,random,0.25,Autoencoder,1,15.392826581418234
+mnist_digits,random,0.25,Autoencoder,2,15.07890200714139
+mnist_digits,random,0.5,Telea,-1,15.023035883992415
+mnist_digits,random,0.5,Mean image,-1,9.897167829681198
+mnist_digits,random,0.5,Visible mean,-1,10.8718632068062
+mnist_digits,random,0.5,Autoencoder,0,15.046193022194178
+mnist_digits,random,0.5,Autoencoder,1,15.05505816991321
+mnist_digits,random,0.5,Autoencoder,2,14.817381041825044
+mnist_digits,random,0.7,Telea,-1,14.338099158704274
+mnist_digits,random,0.7,Mean image,-1,9.889819639345715
+mnist_digits,random,0.7,Visible mean,-1,10.842072842511188
+mnist_digits,random,0.7,Autoencoder,0,14.553367895681102
+mnist_digits,random,0.7,Autoencoder,1,14.527624029406788
+mnist_digits,random,0.7,Autoencoder,2,14.405819381430069
+mnist_digits,blocks,0.1,Telea,-1,17.42998403650188
+mnist_digits,blocks,0.1,Mean image,-1,9.97647113132874
+mnist_digits,blocks,0.1,Visible mean,-1,12.63978190711539
+mnist_digits,blocks,0.1,Autoencoder,0,15.980350015033535
+mnist_digits,blocks,0.1,Autoencoder,1,15.995783532464642
+mnist_digits,blocks,0.1,Autoencoder,2,16.54074865535898
+mnist_digits,blocks,0.25,Telea,-1,13.982138275009774
+mnist_digits,blocks,0.25,Mean image,-1,9.651627818222549
+mnist_digits,blocks,0.25,Visible mean,-1,11.699914156578933
+mnist_digits,blocks,0.25,Autoencoder,0,13.228195114573534
+mnist_digits,blocks,0.25,Autoencoder,1,13.09760052652745
+mnist_digits,blocks,0.25,Autoencoder,2,13.208231819191717
+mnist_digits,blocks,0.5,Telea,-1,12.41138256411329
+mnist_digits,blocks,0.5,Mean image,-1,9.583362815517917
+mnist_digits,blocks,0.5,Visible mean,-1,11.061857657474098
+mnist_digits,blocks,0.5,Autoencoder,0,11.944694944155362
+mnist_digits,blocks,0.5,Autoencoder,1,11.77496410700012
+mnist_digits,blocks,0.5,Autoencoder,2,11.789705476256229
+mnist_digits,blocks,0.7,Telea,-1,11.94320560212886
+mnist_digits,blocks,0.7,Mean image,-1,9.688268315531234
+mnist_digits,blocks,0.7,Visible mean,-1,10.776799456107641
+mnist_digits,blocks,0.7,Autoencoder,0,11.508345442279097
+mnist_digits,blocks,0.7,Autoencoder,1,11.308808009751544
+mnist_digits,blocks,0.7,Autoencoder,2,11.22448633760785
+natural_patches,rect,0.1,Telea,-1,27.635310074917893
+natural_patches,rect,0.1,Mean image,-1,13.432456389584392
+natural_patches,rect,0.1,Visible mean,-1,24.13990078074046
+natural_patches,rect,0.1,Autoencoder,0,20.160151829498748
+natural_patches,rect,0.1,Autoencoder,1,19.337588702449136
+natural_patches,rect,0.1,Autoencoder,2,20.4627421472514
+natural_patches,rect,0.25,Telea,-1,25.436571726890154
+natural_patches,rect,0.25,Mean image,-1,12.866391891818578
+natural_patches,rect,0.25,Visible mean,-1,23.284434730291686
+natural_patches,rect,0.25,Autoencoder,0,19.32445735794904
+natural_patches,rect,0.25,Autoencoder,1,18.73213047793124
+natural_patches,rect,0.25,Autoencoder,2,19.656990244511356
+natural_patches,rect,0.5,Telea,-1,23.81335266011389
+natural_patches,rect,0.5,Mean image,-1,12.22010114354638
+natural_patches,rect,0.5,Visible mean,-1,22.466123512703717
+natural_patches,rect,0.5,Autoencoder,0,18.110952556166882
+natural_patches,rect,0.5,Autoencoder,1,17.589273333879568
+natural_patches,rect,0.5,Autoencoder,2,18.017670038244614
+natural_patches,rect,0.7,Telea,-1,22.78516398877828
+natural_patches,rect,0.7,Mean image,-1,11.636887562496437
+natural_patches,rect,0.7,Visible mean,-1,22.057597086282133
+natural_patches,rect,0.7,Autoencoder,0,16.107271135979513
+natural_patches,rect,0.7,Autoencoder,1,16.024912265579175
+natural_patches,rect,0.7,Autoencoder,2,16.067993492424346
+natural_patches,random,0.1,Telea,-1,29.333166101829185
+natural_patches,random,0.1,Mean image,-1,10.695736326052332
+natural_patches,random,0.1,Visible mean,-1,22.511884109030294
+natural_patches,random,0.1,Autoencoder,0,19.25532855439544
+natural_patches,random,0.1,Autoencoder,1,19.70069692008105
+natural_patches,random,0.1,Autoencoder,2,18.405701892754234
+natural_patches,random,0.25,Telea,-1,28.284457540566997
+natural_patches,random,0.25,Mean image,-1,10.687937575559493
+natural_patches,random,0.25,Visible mean,-1,22.40685318364852
+natural_patches,random,0.25,Autoencoder,0,19.133458262351805
+natural_patches,random,0.25,Autoencoder,1,19.637528486353048
+natural_patches,random,0.25,Autoencoder,2,18.303141726709576
+natural_patches,random,0.5,Telea,-1,27.390988310545655
+natural_patches,random,0.5,Mean image,-1,10.682162767620012
+natural_patches,random,0.5,Visible mean,-1,22.374623900385362
+natural_patches,random,0.5,Autoencoder,0,19.090048968754772
+natural_patches,random,0.5,Autoencoder,1,19.369463689596895
+natural_patches,random,0.5,Autoencoder,2,18.23071655077897
+natural_patches,random,0.7,Telea,-1,26.666907074127433
+natural_patches,random,0.7,Mean image,-1,10.679077030352534
+natural_patches,random,0.7,Visible mean,-1,22.350576999207213
+natural_patches,random,0.7,Autoencoder,0,18.758827694493565
+natural_patches,random,0.7,Autoencoder,1,18.846508483261
+natural_patches,random,0.7,Autoencoder,2,18.008744679850743
+natural_patches,blocks,0.1,Telea,-1,27.99552560707065
+natural_patches,blocks,0.1,Mean image,-1,11.763328310209998
+natural_patches,blocks,0.1,Visible mean,-1,23.180867513187906
+natural_patches,blocks,0.1,Autoencoder,0,19.923736140139347
+natural_patches,blocks,0.1,Autoencoder,1,19.625290022673614
+natural_patches,blocks,0.1,Autoencoder,2,19.70426070858706
+natural_patches,blocks,0.25,Telea,-1,26.338785443063177
+natural_patches,blocks,0.25,Mean image,-1,11.91506351778967
+natural_patches,blocks,0.25,Visible mean,-1,22.87265674872007
+natural_patches,blocks,0.25,Autoencoder,0,19.489939947192347
+natural_patches,blocks,0.25,Autoencoder,1,19.286537971293896
+natural_patches,blocks,0.25,Autoencoder,2,19.560233616640282
+natural_patches,blocks,0.5,Telea,-1,24.981094150305058
+natural_patches,blocks,0.5,Mean image,-1,11.536777654354207
+natural_patches,blocks,0.5,Visible mean,-1,22.527393238939162
+natural_patches,blocks,0.5,Autoencoder,0,18.813205055478207
+natural_patches,blocks,0.5,Autoencoder,1,18.498898784783115
+natural_patches,blocks,0.5,Autoencoder,2,18.876278165242102
+natural_patches,blocks,0.7,Telea,-1,24.196218554595745
+natural_patches,blocks,0.7,Mean image,-1,11.12289062901387
+natural_patches,blocks,0.7,Visible mean,-1,22.339228745509757
+natural_patches,blocks,0.7,Autoencoder,0,17.6653172491225
+natural_patches,blocks,0.7,Autoencoder,1,17.347760643589673
+natural_patches,blocks,0.7,Autoencoder,2,17.5074827006325
+faces,rect,0.1,Telea,-1,26.679365716741223
+faces,rect,0.1,Mean image,-1,12.903752048318525
+faces,rect,0.1,Visible mean,-1,19.91221036748753
+faces,rect,0.1,Autoencoder,0,19.430951667919953
+faces,rect,0.1,Autoencoder,1,18.796361066140555
+faces,rect,0.1,Autoencoder,2,19.261803461235566
+faces,rect,0.25,Telea,-1,24.06647651673216
+faces,rect,0.25,Mean image,-1,11.946367430812872
+faces,rect,0.25,Visible mean,-1,19.063345052099148
+faces,rect,0.25,Autoencoder,0,17.945979108598635
+faces,rect,0.25,Autoencoder,1,17.551130297683027
+faces,rect,0.25,Autoencoder,2,17.93851090726407
+faces,rect,0.5,Telea,-1,21.133710051496433
+faces,rect,0.5,Mean image,-1,11.68881543735752
+faces,rect,0.5,Visible mean,-1,17.97720561696597
+faces,rect,0.5,Autoencoder,0,16.527401406663973
+faces,rect,0.5,Autoencoder,1,16.408631304983743
+faces,rect,0.5,Autoencoder,2,16.47894567475964
+faces,rect,0.7,Telea,-1,19.987690189627795
+faces,rect,0.7,Mean image,-1,11.327446248005707
+faces,rect,0.7,Visible mean,-1,17.28957313369005
+faces,rect,0.7,Autoencoder,0,14.57473007998658
+faces,rect,0.7,Autoencoder,1,14.945902156817697
+faces,rect,0.7,Autoencoder,2,14.679490292996206
+faces,random,0.1,Telea,-1,28.94296870281225
+faces,random,0.1,Mean image,-1,10.8026192444341
+faces,random,0.1,Visible mean,-1,17.95837470556683
+faces,random,0.1,Autoencoder,0,20.021390184113184
+faces,random,0.1,Autoencoder,1,20.03635543386051
+faces,random,0.1,Autoencoder,2,19.630619310116217
+faces,random,0.25,Telea,-1,27.379725258816617
+faces,random,0.25,Mean image,-1,10.805666145294317
+faces,random,0.25,Visible mean,-1,17.78287810611709
+faces,random,0.25,Autoencoder,0,19.960319553847782
+faces,random,0.25,Autoencoder,1,20.154523835161672
+faces,random,0.25,Autoencoder,2,19.588162540163502
+faces,random,0.5,Telea,-1,26.16107247179575
+faces,random,0.5,Mean image,-1,10.77506706535973
+faces,random,0.5,Visible mean,-1,17.79362049232292
+faces,random,0.5,Autoencoder,0,19.831138290530344
+faces,random,0.5,Autoencoder,1,19.941017250674932
+faces,random,0.5,Autoencoder,2,19.392082203931942
+faces,random,0.7,Telea,-1,25.10116491976506
+faces,random,0.7,Mean image,-1,10.761289193503403
+faces,random,0.7,Visible mean,-1,17.787736828553257
+faces,random,0.7,Autoencoder,0,19.581560161248557
+faces,random,0.7,Autoencoder,1,19.517073000901465
+faces,random,0.7,Autoencoder,2,19.04318564754171
+faces,blocks,0.1,Telea,-1,27.047667174009188
+faces,blocks,0.1,Mean image,-1,11.45530038967188
+faces,blocks,0.1,Visible mean,-1,18.55092857546847
+faces,blocks,0.1,Autoencoder,0,19.828431808373388
+faces,blocks,0.1,Autoencoder,1,19.69999430982133
+faces,blocks,0.1,Autoencoder,2,19.629546404126877
+faces,blocks,0.25,Telea,-1,24.987791473838442
+faces,blocks,0.25,Mean image,-1,11.647542068062883
+faces,blocks,0.25,Visible mean,-1,18.49099145804099
+faces,blocks,0.25,Autoencoder,0,19.005830289839018
+faces,blocks,0.25,Autoencoder,1,18.840554844449148
+faces,blocks,0.25,Autoencoder,2,18.977090026996635
+faces,blocks,0.5,Telea,-1,23.031321370052325
+faces,blocks,0.5,Mean image,-1,11.370801516740615
+faces,blocks,0.5,Visible mean,-1,18.267224287400936
+faces,blocks,0.5,Autoencoder,0,17.960970198396616
+faces,blocks,0.5,Autoencoder,1,17.99251863775691
+faces,blocks,0.5,Autoencoder,2,18.074172996094642
+faces,blocks,0.7,Telea,-1,21.44051038409174
+faces,blocks,0.7,Mean image,-1,11.064818491823521
+faces,blocks,0.7,Visible mean,-1,17.84234572117919
+faces,blocks,0.7,Autoencoder,0,16.649338003473922
+faces,blocks,0.7,Autoencoder,1,16.630393693497535
+faces,blocks,0.7,Autoencoder,2,16.57935863729184

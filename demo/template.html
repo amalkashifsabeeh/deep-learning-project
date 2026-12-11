@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: I use one column. First the image picker, then a row of four panels (original, corrupted, baseline, model), then the controls. */
+/* Layout: I use one column. First the image picker, then a row of five panels (original, corrupted, two baselines, model), then the controls. */
 :root {
   --bg: #f3f4f6;
   --surface: #ffffff;
@@ -53,7 +53,7 @@ h2 { margin: 0 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.0
 .thumb canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block; }
 .thumb[aria-pressed="true"] { border-color: var(--accent); }
 .hint { margin: 10px 0 0; color: var(--ink2); font-size: 0.86rem; }
-.stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .panel { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .panel .cap { font-size: 0.82rem; font-weight: 600; }
 .panel .cap span { display: block; font-weight: 400; color: var(--ink2); font-size: 0.78rem; }
@@ -64,6 +64,7 @@ h2 { margin: 0 0 10px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.0
 .num b { font-weight: 500; }
 .banner { min-height: 1.4em; margin: 0; color: var(--ink2); font-size: 0.88rem; }
 .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+#fsNet { grid-column: 1 / -1; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 legend { padding: 0; margin-bottom: 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -83,6 +84,7 @@ button:focus-visible, .thumb:focus-visible { outline: 2px solid var(--focus); ou
 .notes p { margin: 0; }
 @media (max-width: 760px) {
   .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel.model { grid-column: 1 / -1; }
   .picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -91,13 +93,14 @@ button:focus-visible, .thumb:focus-visible { outline: 2px solid var(--focus); ou
 <div class="wrap">
   <header>
     <h1>Fashion-MNIST Inpainting</h1>
-    <p class="lede">Hide part of a garment and see what a small autoencoder guesses was there. The model sees only the pixels you leave visible and a map of what is hidden. It runs in this page.</p>
+    <p class="lede">Hide part of a garment and see what a small autoencoder guesses was there. The model sees only the pixels you leave visible and a map of what is hidden. It runs in this page. You can also change the size of its bottleneck, try a network with skip connections, and use pictures it never saw.</p>
   </header>
 
   <section class="card" aria-labelledby="h-pick">
     <h2 id="h-pick">1. Pick an image</h2>
+    <div class="seg" id="segSet" style="margin-bottom:12px"></div>
     <div class="picker" id="picker"></div>
-    <p class="hint">These 20 images come from the test set, so the models never trained on them.</p>
+    <p class="hint" id="setHint"></p>
   </section>
 
   <section aria-label="Results" style="display:flex;flex-direction:column;gap:10px">
@@ -117,8 +120,13 @@ button:focus-visible, .thumb:focus-visible { outline: 2px solid var(--focus); ou
         <canvas id="cBase" width="28" height="28" role="img" aria-label="Baseline reconstruction"></canvas>
         <div class="num" id="nBase"></div>
       </div>
+      <div class="panel">
+        <div class="cap">Visible mean fill<span>Average of the visible pixels</span></div>
+        <canvas id="cVis" width="28" height="28" role="img" aria-label="Visible mean reconstruction"></canvas>
+        <div class="num" id="nVis"></div>
+      </div>
       <div class="panel model">
-        <div class="cap">Autoencoder<span id="modelName"></span></div>
+        <div class="cap"><b id="modelTitle">Autoencoder</b><span id="modelName"></span></div>
         <canvas id="cModel" width="28" height="28" role="img" aria-label="Autoencoder reconstruction"></canvas>
         <div class="num" id="nModel"></div>
       </div>
@@ -171,13 +179,19 @@ button:focus-visible, .thumb:focus-visible { outline: 2px solid var(--focus); ou
         </div>
         <p class="hint" style="margin:0">Each model trained on one kind of mask only.</p>
       </fieldset>
+      <fieldset id="fsNet">
+        <legend>Bottleneck and skip connections</legend>
+        <div class="seg" id="segNet"></div>
+        <p class="hint" style="margin:0" id="measured"></p>
+      </fieldset>
     </div>
   </section>
 
   <div class="notes">
-    <p>PSNR is measured on the hidden pixels only, so higher is better. The mean image fill scores about 10 dB, and a model that does no better than that has learned nothing useful for the picture.</p>
+    <p>PSNR is measured on the hidden pixels only, so higher is better. The two simple fills do not learn anything. The mean image fill pastes in an average Fashion-MNIST garment and scores about 10 dB on Fashion-MNIST. The visible mean fill pastes in one grey level, the average of the pixels you left visible. A model that does no better than these has not learned much useful for the picture.</p>
     <p>The models trained on masks that hid 10 to 70% of the pixels, so results outside that range are less reliable. Try a rectangle with the model trained on random pixels. Averaged over the whole test set it scores about the same as the mean image, and on a single image it can be worse. This is the gap I measured when I trained on one mask type and tested on another.</p>
-    <p>Each model has 179 thousand parameters, takes a 28 by 28 image plus the mask, and squeezes it through a 64-number bottleneck before rebuilding the image.</p>
+    <p>The main models have 179 thousand parameters, take a 28 by 28 image plus the mask, and squeeze it through a 64-number bottleneck before rebuilding the image. The other networks change only the bottleneck (4, 16 or 256 numbers), or add skip connections from the encoder to the decoder (the U-Net, which is 202 thousand parameters). Here I trained each one once (seed 0), so a single image says little. The numbers under the network choice are averages over 2000 test images.</p>
+    <p>The photo patches, digits and faces are not Fashion-MNIST, and the models never trained on them. In my tests the autoencoder did worse than a classical method (Telea inpainting, which is not in this page) in 35 of 36 settings on these three sets, and it was worse than the visible mean fill on every photo patch setting. The write-up has the details.</p>
   </div>
 </div>
 
@@ -186,7 +200,6 @@ const DATA = __DATA__;
 
 /*MODEL-START*/
 const N = 28, NN = 784;
-const CLASS_NAMES = ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat", "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"];
 
 function b64ToBytes(s) {
   const bin = atob(s);
@@ -195,17 +208,32 @@ function b64ToBytes(s) {
   return u;
 }
 
-// I store the weights as one long float32 list, in the same order that make_demo.py writes them
-function weightShapes(L) {
+// the weights are stored as float16 to keep the page small, so I turn each one back into a normal number
+function halfToFloat(h) {
+  const s = (h & 0x8000) ? -1 : 1, e = (h >> 10) & 0x1f, f = h & 0x3ff;
+  if (e === 0) return s * Math.pow(2, -14) * (f / 1024);
+  if (e === 31) return f ? NaN : s * Infinity;
+  return s * Math.pow(2, e - 15) * (1 + f / 1024);
+}
+
+// I store the weights as one long float16 list, in the same order that make_demo.py writes them
+function weightShapes(L, arch) {
+  if (arch === "unet") {
+    return [["e1w", 16 * 2 * 9], ["e1b", 16], ["e2w", 32 * 16 * 9], ["e2b", 32], ["e3w", 64 * 32 * 9], ["e3b", 64],
+            ["zw", L * 1024], ["zb", L], ["fcw", 1024 * L], ["fcb", 1024],
+            ["d1w", 128 * 32 * 9], ["d1b", 32], ["d2w", 64 * 16 * 9], ["d2b", 16], ["d3w", 32 * 9], ["d3b", 1]];
+  }
   return [["e0w", 16 * 2 * 9], ["e0b", 16], ["e2w", 32 * 16 * 9], ["e2b", 32], ["e4w", 64 * 32 * 9], ["e4b", 64],
           ["e7w", L * 1024], ["e7b", L], ["fcw", 1024 * L], ["fcb", 1024],
           ["d0w", 64 * 32 * 9], ["d0b", 32], ["d2w", 32 * 16 * 9], ["d2b", 16], ["d4w", 16 * 9], ["d4b", 1]];
 }
-function parseWeights(b64, L) {
-  const f = new Float32Array(b64ToBytes(b64).buffer);
+function parseWeights(b64, L, arch) {
+  const h = new Uint16Array(b64ToBytes(b64).buffer);
+  const f = new Float32Array(h.length);
+  for (let i = 0; i < h.length; i++) f[i] = halfToFloat(h[i]);
   const W = {};
   let o = 0;
-  for (const [k, n] of weightShapes(L)) { W[k] = f.subarray(o, o + n); o += n; }
+  for (const [k, n] of weightShapes(L, arch)) { W[k] = f.subarray(o, o + n); o += n; }
   if (o !== f.length) throw new Error("weight size mismatch");
   return W;
 }
@@ -262,20 +290,35 @@ function linear(x, w, b, outN, inN) {
   return out;
 }
 function relu(a) { for (let i = 0; i < a.length; i++) if (a[i] < 0) a[i] = 0; return a; }
+// I put the channels of b after the channels of a, like torch.cat(..., dim=1)
+function stack(a, b) { const o = new Float32Array(a.length + b.length); o.set(a); o.set(b, a.length); return o; }
 
 // This is the same forward pass as in models.py. img has 784 values between 0 and 1, and mask has 784 values where 1 means hidden.
 // I return the raw network output, and the prediction with the visible pixels pasted back in.
-function forward(W, L, img, mask) {
+function forward(W, L, img, mask, arch) {
   const x = new Float32Array(2 * NN);
   for (let k = 0; k < NN; k++) { x[k] = img[k] * (1 - mask[k]); x[NN + k] = mask[k]; }
-  let a = conv3(x, 2, 28, 28, W.e0w, W.e0b, 16, 2, 1); relu(a.data);
-  a = conv3(a.data, 16, a.H, a.W, W.e2w, W.e2b, 32, 2, 1); relu(a.data);
-  a = conv3(a.data, 32, a.H, a.W, W.e4w, W.e4b, 64, 2, 1); relu(a.data);
-  const z = linear(a.data, W.e7w, W.e7b, L, 1024);
-  const h = relu(linear(z, W.fcw, W.fcb, 1024, L));
-  let d = convT3(h, 64, 4, 4, W.d0w, W.d0b, 32, 2, 1, 0); relu(d.data);
-  d = convT3(d.data, 32, 7, 7, W.d2w, W.d2b, 16, 2, 1, 1); relu(d.data);
-  d = convT3(d.data, 16, 14, 14, W.d4w, W.d4b, 1, 2, 1, 1);
+  let d;
+  if (arch === "unet") {
+    // the U-Net gives each decoder layer the encoder output of the same size, stacked next to what comes up from the bottleneck
+    const a1 = conv3(x, 2, 28, 28, W.e1w, W.e1b, 16, 2, 1); relu(a1.data);
+    const a2 = conv3(a1.data, 16, a1.H, a1.W, W.e2w, W.e2b, 32, 2, 1); relu(a2.data);
+    const a3 = conv3(a2.data, 32, a2.H, a2.W, W.e3w, W.e3b, 64, 2, 1); relu(a3.data);
+    const z = linear(a3.data, W.zw, W.zb, L, 1024);
+    const h = relu(linear(z, W.fcw, W.fcb, 1024, L));
+    d = convT3(stack(h, a3.data), 128, 4, 4, W.d1w, W.d1b, 32, 2, 1, 0); relu(d.data);
+    d = convT3(stack(d.data, a2.data), 64, 7, 7, W.d2w, W.d2b, 16, 2, 1, 1); relu(d.data);
+    d = convT3(stack(d.data, a1.data), 32, 14, 14, W.d3w, W.d3b, 1, 2, 1, 1);
+  } else {
+    let a = conv3(x, 2, 28, 28, W.e0w, W.e0b, 16, 2, 1); relu(a.data);
+    a = conv3(a.data, 16, a.H, a.W, W.e2w, W.e2b, 32, 2, 1); relu(a.data);
+    a = conv3(a.data, 32, a.H, a.W, W.e4w, W.e4b, 64, 2, 1); relu(a.data);
+    const z = linear(a.data, W.e7w, W.e7b, L, 1024);
+    const h = relu(linear(z, W.fcw, W.fcb, 1024, L));
+    d = convT3(h, 64, 4, 4, W.d0w, W.d0b, 32, 2, 1, 0); relu(d.data);
+    d = convT3(d.data, 32, 7, 7, W.d2w, W.d2b, 16, 2, 1, 1); relu(d.data);
+    d = convT3(d.data, 16, 14, 14, W.d4w, W.d4b, 1, 2, 1, 1);
+  }
   const raw = new Float32Array(NN), pred = new Float32Array(NN);
   for (let k = 0; k < NN; k++) {
     raw[k] = 1 / (1 + Math.exp(-d.data[k]));
@@ -320,6 +363,15 @@ function makeMask(kind, frac, seed) {
   return m;
 }
 
+// the baseline that fills the hole with the average of the visible pixels of this one image
+function visibleMeanFill(img, mask) {
+  let s = 0, n = 0;
+  for (let k = 0; k < NN; k++) if (!mask[k]) { s += img[k]; n++; }
+  const m = n ? s / n : 0, out = new Float32Array(NN);
+  for (let k = 0; k < NN; k++) out[k] = mask[k] ? m : img[k];
+  return out;
+}
+
 function holeStats(pred, img, mask) {
   let s = 0, n = 0;
   for (let k = 0; k < NN; k++) if (mask[k]) { const d = pred[k] - img[k]; s += d * d; n++; }
@@ -329,15 +381,26 @@ function holeStats(pred, img, mask) {
 }
 /*MODEL-END*/
 
-const samples = DATA.samples.map(s => ({ cls: s.cls, f: Float32Array.from(b64ToBytes(s.px), v => v / 255) }));
+const sets = {};
+for (const k of Object.keys(DATA.sets)) sets[k] = DATA.sets[k].samples.map(s => ({ name: s.name, f: Float32Array.from(b64ToBytes(s.px), v => v / 255) }));
 const meanImage = new Float32Array(b64ToBytes(DATA.meanImage).buffer);
-const L = DATA.latent;
-const models = {};
-for (const k of Object.keys(DATA.weights)) models[k] = parseWeights(DATA.weights[k], L);
+// I parse the weights of a network the first time someone picks it, so the page opens fast
+const nets = DATA.nets, parsed = {};
+function getModel(net, kind) {
+  const key = net + "/" + kind;
+  if (!parsed[key]) parsed[key] = parseWeights(nets[net].weights[kind], nets[net].latent, nets[net].arch);
+  return parsed[key];
+}
 const MODEL_LABEL = { rect: "Trained on rectangles", random: "Trained on random pixels", blocks: "Trained on four blocks" };
+const SET_HINT = {
+  fmnist: "These 20 images come from the Fashion-MNIST test set, so the models never trained on them.",
+  mnist: "Handwritten digits from MNIST. The models trained only on garments, so this is a kind of picture they never saw.",
+  photos: "Small crops of photographs (cameraman, coins, moon, astronaut and others), shrunk to 28 by 28. The models never saw anything like them.",
+  faces: "Face crops from scikit-image, shrunk to 28 by 28. The models never saw anything like them."
+};
 
 const $ = id => document.getElementById(id);
-const state = { idx: 0, mask: new Uint8Array(NN), kind: "rect", frac: 0.4, seed: 7, model: "rect", tool: "paint", brush: 3, tint: false };
+const state = { set: "fmnist", idx: 0, mask: new Uint8Array(NN), kind: "rect", frac: 0.4, seed: 7, model: "rect", net: "ae64", tool: "paint", brush: 3, tint: false };
 
 // I draw a 28x28 image on a canvas, and the hole pixels can be coloured or tinted
 function draw(canvas, img, mask, mode) {
@@ -361,58 +424,99 @@ let queued = false;
 function schedule() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } }
 
 function render() {
-  const s = samples[state.idx], img = s.f, mask = state.mask;
+  const s = sets[state.set][state.idx], img = s.f, mask = state.mask;
   let hidden = 0;
   for (let k = 0; k < NN; k++) hidden += mask[k];
   const pct = Math.round(hidden / NN * 100);
   const base = new Float32Array(NN);
   for (let k = 0; k < NN; k++) base[k] = mask[k] ? meanImage[k] : img[k];
-  const out = forward(models[state.model], L, img, mask);
+  const vis = visibleMeanFill(img, mask);
+  const net = nets[state.net];
+  const out = forward(getModel(state.net, state.model), net.latent, img, mask, net.arch);
   const mode = state.tint ? "tint" : "none";
 
   draw($("cOrig"), img, null, "none");
   draw($("cCorr"), img, mask, "solid");
   draw($("cBase"), base, mask, mode);
+  draw($("cVis"), vis, mask, mode);
   draw($("cModel"), out.pred, mask, mode);
-  $("clsName").textContent = CLASS_NAMES[s.cls];
-  $("modelName").textContent = MODEL_LABEL[state.model];
+  $("clsName").textContent = s.name;
+  $("modelTitle").textContent = net.arch === "unet" ? "U-Net" : "Autoencoder";
+  $("modelName").textContent = MODEL_LABEL[state.model] + ", " + net.label;
   $("nHidden").innerHTML = hidden ? "<b>" + pct + "%</b> hidden (" + hidden + " of 784)" : "Nothing hidden yet";
-  const sb = holeStats(base, img, mask), sm = holeStats(out.pred, img, mask);
-  $("nBase").innerHTML = sb ? "PSNR <b>" + sb.psnr.toFixed(1) + " dB</b><br>MSE " + sb.mse.toFixed(4) : "";
-  $("nModel").innerHTML = sm ? "PSNR <b>" + sm.psnr.toFixed(1) + " dB</b><br>MSE " + sm.mse.toFixed(4) : "";
+  const sb = holeStats(base, img, mask), sv = holeStats(vis, img, mask), sm = holeStats(out.pred, img, mask);
+  const fmt = st => st ? "PSNR <b>" + st.psnr.toFixed(1) + " dB</b><br>MSE " + st.mse.toFixed(4) : "";
+  $("nBase").innerHTML = fmt(sb);
+  $("nVis").innerHTML = fmt(sv);
+  $("nModel").innerHTML = fmt(sm);
+  const who = net.arch === "unet" ? "The U-Net" : "The autoencoder";
   let msg = "";
   if (!hidden) msg = "Drag over the second image, or pick a shape, to hide some pixels.";
   else if (pct < 10) msg = "Only " + pct + "% is hidden. The models trained on 10 to 70%, so this is an easy case they did not practise on.";
   else if (pct > 70) msg = pct + "% is hidden. The models trained on 10 to 70%, so expect poor guesses here.";
-  else if (sm && sb) {
-    const d = sm.psnr - sb.psnr;
-    msg = d >= 0 ? "The autoencoder is " + d.toFixed(1) + " dB better than the mean image fill on the hidden pixels."
-                 : "The autoencoder is " + (-d).toFixed(1) + " dB worse than the mean image fill here. This mask is unlike the ones it trained on.";
+  else if (sm && sb && sv) {
+    const part = (d, name) => d >= 0 ? d.toFixed(1) + " dB better than the " + name : (-d).toFixed(1) + " dB worse than the " + name;
+    const dm = sm.psnr - sb.psnr, dv = sm.psnr - sv.psnr;
+    msg = who + " is " + part(dm, "mean image fill") + " and " + part(dv, "visible mean fill") + " on the hidden pixels.";
+    if (dm < 0 || dv < 0) {
+      if (state.set !== "fmnist") msg += " This is not a garment, and the model never trained on this kind of picture.";
+      else if (state.kind !== state.model) msg += " This mask is unlike the ones it trained on.";
+    }
   }
   $("banner").textContent = msg;
 }
 
+// under the network choice I show what I measured for the selected model, on the matching mask type
+function showMeasured() {
+  const m = DATA.measured[state.net] && DATA.measured[state.net][state.model];
+  $("measured").textContent = m ? "Measured on 2000 Fashion-MNIST test images, with the mask type this model trained on (mean PSNR on the hidden pixels): " +
+    m.map(p => p[0] + "% hidden: " + p[1].toFixed(1) + " dB").join(", ") + "." : "";
+}
+
 function regenerate() { state.mask = makeMask(state.kind, state.frac, state.seed); schedule(); }
 
-// I make the thumbnails for the image picker
+// I make the thumbnails for the image picker, and I make them again when the viewer picks another set of images
 const picker = $("picker");
-samples.forEach((s, i) => {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "thumb"; b.setAttribute("aria-label", CLASS_NAMES[s.cls] + ", image " + (i + 1));
-  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-  const c = document.createElement("canvas"); c.width = N; c.height = N;
-  b.appendChild(c); picker.appendChild(b);
-  draw(c, s.f, null, "none");
-  b.addEventListener("click", () => {
-    state.idx = i;
-    picker.querySelectorAll(".thumb").forEach((t, j) => t.setAttribute("aria-pressed", j === i ? "true" : "false"));
-    schedule();
+function buildPicker() {
+  picker.innerHTML = "";
+  sets[state.set].forEach((s, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "thumb"; b.setAttribute("aria-label", s.name + ", image " + (i + 1));
+    b.setAttribute("aria-pressed", i === state.idx ? "true" : "false");
+    const c = document.createElement("canvas"); c.width = N; c.height = N;
+    b.appendChild(c); picker.appendChild(b);
+    draw(c, s.f, null, "none");
+    b.addEventListener("click", () => {
+      state.idx = i;
+      picker.querySelectorAll(".thumb").forEach((t, j) => t.setAttribute("aria-pressed", j === i ? "true" : "false"));
+      schedule();
+    });
   });
-});
+  $("setHint").textContent = SET_HINT[state.set] || "";
+}
+
+// the choices for the image set and for the network are made from the data, so a smaller page only shows what it has
+function makeSeg(id, name, items, checked, onChange) {
+  const box = $(id);
+  items.forEach(([value, label]) => {
+    const l = document.createElement("label");
+    const r = document.createElement("input");
+    r.type = "radio"; r.name = name; r.value = value; r.checked = value === checked;
+    r.addEventListener("change", () => onChange(value));
+    const sp = document.createElement("span"); sp.textContent = label;
+    l.appendChild(r); l.appendChild(sp); box.appendChild(l);
+  });
+}
+makeSeg("segSet", "set", Object.keys(DATA.sets).map(k => [k, DATA.sets[k].label]), state.set,
+        v => { state.set = v; state.idx = 0; buildPicker(); schedule(); });
+makeSeg("segNet", "net", Object.keys(nets).map(k => [k, nets[k].label]), state.net,
+        v => { state.net = v; showMeasured(); schedule(); });
+if (Object.keys(nets).length < 2) $("fsNet").hidden = true;
+buildPicker();
 
 // I connect the controls to the state
 document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener("change", () => { state.kind = r.value; regenerate(); }));
-document.querySelectorAll('input[name="model"]').forEach(r => r.addEventListener("change", () => { state.model = r.value; schedule(); }));
+document.querySelectorAll('input[name="model"]').forEach(r => r.addEventListener("change", () => { state.model = r.value; showMeasured(); schedule(); }));
 document.querySelectorAll('input[name="tool"]').forEach(r => r.addEventListener("change", () => { state.tool = r.value; }));
 $("frac").addEventListener("input", e => { state.frac = e.target.value / 100; $("fracVal").textContent = e.target.value + "%"; regenerate(); });
 $("brush").addEventListener("input", e => { state.brush = +e.target.value; $("brushVal").textContent = e.target.value + " px"; });
@@ -452,5 +556,6 @@ cCorr.addEventListener("pointercancel", stop);
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", schedule);
 new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
+showMeasured();
 regenerate();
 </script>
